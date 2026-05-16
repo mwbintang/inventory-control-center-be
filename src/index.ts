@@ -1,5 +1,6 @@
 import express from 'express';
 import dotenv from 'dotenv';
+import cors from 'cors';
 import { sequelize } from './config/database';
 import inventoryRoutes from './routes/inventoryRoutes';
 import { errorHandler } from './middlewares/errorHandler';
@@ -8,6 +9,9 @@ dotenv.config();
 
 export const app = express();
 const port = process.env.PORT || 3000;
+
+// Enable CORS
+app.use(cors());
 
 app.use(express.json());
 

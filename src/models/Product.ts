@@ -17,22 +17,22 @@ export class Product extends Model {
     type: DataType.STRING,
     allowNull: false,
   })
-  name!: string;
+  declare name: string;
 
   @Column({
     type: DataType.INTEGER,
     allowNull: false,
     defaultValue: 0,
   })
-  stock!: number;
+  declare stock: number;
 
   @ForeignKey(() => Category)
   @Column({
     type: DataType.INTEGER,
     allowNull: true,
   })
-  categoryId!: number;
+  declare categoryId: number;
 
   @BelongsTo(() => Category)
-  category!: Category;
+  declare category: Category;
 }

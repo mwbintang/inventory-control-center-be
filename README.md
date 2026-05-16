@@ -54,6 +54,42 @@ A robust backend service for managing inventory, built with Express, TypeScript,
    npm run dev
    ```
 
+## Unit Testing
+
+The project uses Jest with `ts-jest` and Supertest for API-level unit tests. Tests are stored in `src/__tests__/`.
+
+Before running tests, make sure MySQL is running and configure `.env` to use a disposable test database. The current test suite calls `sequelize.sync({ force: true })`, which drops and recreates tables in the configured database.
+
+Example test configuration:
+
+```env
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=inventory_db_test
+```
+
+Create the test database if it does not exist:
+
+```sql
+CREATE DATABASE inventory_db_test;
+```
+
+Run the tests:
+
+```bash
+npm test
+```
+
+For the concurrency/race-condition test, run Jest in a single worker to keep database setup and teardown predictable:
+
+```bash
+npm test -- --runInBand
+```
+
+The current test verifies that two concurrent `PATCH /api/inventory/:id/reduce` requests update stock correctly and create matching `StockLogs` records.
+
 ## API Endpoints
 
 ### 1. Get Inventory Report

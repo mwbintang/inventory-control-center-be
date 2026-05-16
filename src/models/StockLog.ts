@@ -19,26 +19,26 @@ export class StockLog extends Model {
     type: DataType.INTEGER,
     allowNull: false,
   })
-  productId!: number;
+  declare productId: number;
 
   @BelongsTo(() => Product)
-  product!: Product;
+  declare product: Product;
 
   @Column({
     type: DataType.INTEGER,
     allowNull: false,
   })
-  previousStock!: number;
+  declare previousStock: number;
 
   @Column({
     type: DataType.INTEGER,
     allowNull: false,
   })
-  newStock!: number;
+  declare newStock: number;
 
   @Column({
     type: DataType.INTEGER,
     allowNull: false,
   })
-  quantityReduced!: number;
+  declare quantityReduced: number;
 }
